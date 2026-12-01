@@ -83,7 +83,7 @@ id backendnode &>/dev/null || useradd --system --no-create-home --shell /usr/sbi
 # 4. Deploy application to /opt/backendnode
 systemctl stop backendnode 2>/dev/null || true
 install -d -o root -g root -m 755 "$APP_DIR"
-rm -rf "${APP_DIR:?}/src" "${APP_DIR:?}/dist" "${APP_DIR:?}/scripts"
+rm -rf "${APP_DIR:?}/src" "${APP_DIR:?}/dist" "${APP_DIR:?}/scripts" "${APP_DIR:?}/db/seed-assets"
 cp -a "${APP_SOURCE_DIR}/package.json" "${APP_SOURCE_DIR}/package-lock.json" "$APP_DIR/"
 if [[ -f "${APP_SOURCE_DIR}/tsconfig.json" ]]; then
   cp -a "${APP_SOURCE_DIR}/tsconfig.json" "$APP_DIR/"
@@ -96,6 +96,11 @@ if [[ -d "${APP_SOURCE_DIR}/dist" ]]; then
 fi
 if [[ -d "${APP_SOURCE_DIR}/scripts" ]]; then
   cp -a "${APP_SOURCE_DIR}/scripts" "$APP_DIR/"
+fi
+# Default product cover images used by dist/db/bootstrap.js (seedProductImages); read-only for the service user.
+if [[ -d "${APP_SOURCE_DIR}/db/seed-assets" ]]; then
+  install -d -o root -g root -m 755 "$APP_DIR/db"
+  cp -a "${APP_SOURCE_DIR}/db/seed-assets" "$APP_DIR/db/"
 fi
 
 pushd "$APP_DIR" >/dev/null
