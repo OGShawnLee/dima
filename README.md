@@ -1,6 +1,6 @@
 # Dima
 
-> Secure Programming course project — an E-Commerce / Product Catalog system built with a hardened **Node.js + TypeScript + Drizzle + OpenAPI 3.0.3** backend (`backendnode/`, single source of truth) and an **ASP.NET Core 8.0 MVC** frontend (`frontendnet/`).
+> Secure Programming course project — an E-Commerce / Product Catalog system built with a hardened **Node.js + TypeScript + Drizzle + OpenAPI 3.0.3** backend (`backendnode/`, single source of truth) and an **ASP.NET Core 10.0 MVC** frontend (`frontendnet/`).
 
 ---
 
