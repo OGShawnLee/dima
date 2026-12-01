@@ -2,10 +2,11 @@ import crypto from 'node:crypto';
 import bcrypt from 'bcrypt';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
+import { getEnv } from '../config/env';
 import { StrongPasswordSchema } from '../schemas/common.schema';
 import { closeDb, getDb, type DbClient } from './index';
 import { usuario } from './schema';
-import { seedRolesAndCatalog } from './seed';
+import { seedProductImages, seedRolesAndCatalog } from './seed';
 
 export interface ProductionBootstrapOptions {
   adminEmail: string;
@@ -14,6 +15,9 @@ export interface ProductionBootstrapOptions {
   userEmail?: string;
   userPassword?: string;
   userNombre?: string;
+  filesInDb?: boolean;
+  uploadsDir?: string;
+  assetsDir?: string;
 }
 
 const EmailSchema = z
@@ -100,6 +104,11 @@ export async function runProductionBootstrap(
   }
 
   const roleIdByName = await seedRolesAndCatalog(dbClient);
+  await seedProductImages(dbClient, {
+    filesInDb: options.filesInDb,
+    uploadsDir: options.uploadsDir,
+    assetsDir: options.assetsDir,
+  });
   const adminRoleId = roleIdByName.get('Administrador');
   if (!adminRoleId) {
     throw new Error('Missing Administrador role after catalog bootstrap.');
@@ -136,6 +145,7 @@ if (require.main === module) {
     userEmail: process.env.USER_EMAIL,
     userPassword: process.env.USER_PASSWORD,
     userNombre: process.env.USER_NOMBRE,
+    filesInDb: getEnv().FILES_IN_BD,
   })
     .then(async () => {
       console.log('Production database bootstrap completed successfully.');

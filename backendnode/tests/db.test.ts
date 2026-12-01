@@ -1,3 +1,5 @@
+import os from 'node:os';
+import path from 'node:path';
 import bcrypt from 'bcrypt';
 import { getTableConfig } from 'drizzle-orm/mysql-core';
 import { describe, expect, it, vi } from 'vitest';
@@ -247,6 +249,7 @@ describe('B002 Database Schema & Idempotent Seeder', () => {
         adminEmail: 'Admin@Dima.Lab',
         adminPassword: 'StrongProdPassword!2026',
         adminNombre: 'Prod Admin',
+        assetsDir: path.join(os.tmpdir(), 'dima-no-seed-assets'),
       });
 
       expect(hashSpy).toHaveBeenCalledWith('StrongProdPassword!2026', 10);
